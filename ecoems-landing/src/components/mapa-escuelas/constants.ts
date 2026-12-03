@@ -5,6 +5,14 @@ export const DRAWER_BG =
 
 export const MAP_CENTER: [number, number] = [19.35, -99.6];
 export const MAP_DEFAULT_ZOOM = 9;
-export const TILE_URL =
+const CARTO_API_KEY = process.env.NEXT_PUBLIC_CARTO_API_KEY?.trim();
+const CARTO_BASE_TILE_URL =
   "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_labels_under/{z}/{x}/{y}{r}.png";
+
+export const TILE_URL = CARTO_API_KEY
+  ? `${CARTO_BASE_TILE_URL}?key=${encodeURIComponent(CARTO_API_KEY)}`
+  : CARTO_BASE_TILE_URL;
+
+export const TILE_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>';
 export const PAGINATION_STEP = 50;
