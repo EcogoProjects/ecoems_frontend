@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useCallback } from "react";
 import type { Escuela } from "../types";
-import { MAP_CENTER, MAP_DEFAULT_ZOOM, TILE_URL } from "../constants";
+import { MAP_CENTER, MAP_DEFAULT_ZOOM, TILE_ATTRIBUTION, TILE_URL } from "../constants";
 
 type UseLeafletMapCallbacks = {
   onDrawerOpen: (schools: Escuela[]) => void;
@@ -118,7 +118,11 @@ export function useLeafletMap(
 
         const map = L.map(mapElementRef.current, { zoomControl: false }).setView(MAP_CENTER, MAP_DEFAULT_ZOOM);
 
-        L.tileLayer(TILE_URL, { maxZoom: 19 }).addTo(map);
+        L.tileLayer(TILE_URL, {
+          maxZoom: 19,
+          subdomains: "abcd",
+          attribution: TILE_ATTRIBUTION,
+        }).addTo(map);
         L.control.zoom({ position: "bottomleft" }).addTo(map);
 
         const markerClusterGroup = L.markerClusterGroup({
